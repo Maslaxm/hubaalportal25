@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="so">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hubaal Academy</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    header {
+      background-color: #007BFF;
+      color: white;
+      padding: 20px;
+      text-align: center;
+    }
+
+    header a {
+      color: white;
+      text-decoration: none;
+      margin-top: 10px;
+      display: inline-block;
+      padding: 8px 20px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 5px;
+      transition: background 0.3s;
+    }
+
+    header a:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .container {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 30px;
+    }
+
+    .card {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      max-width: 400px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .card img {
+      width: 80px;
+      height: auto;
+      margin-bottom: 15px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: left;
+    }
+
+    .result p {
+      margin: 5px 0;
+    }
+
+    footer {
+      background-color: #333;
+      color: white;
+      padding: 15px;
+      text-align: center;
+    }
+
+    /* Login Modal Styles */
+    .login-modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      justify-content: center;
+      align-items: center;
+    }
+
+    .login-modal.active {
+      display: flex;
+    }
+
+    .login-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      max-width: 400px;
+      width: 90%;
+      text-align: center;
+    }
+
+    .login-content h2 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .login-content input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 15px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+
+    .login-content button {
+      width: 100%;
+      padding: 12px;
+      background-color: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .login-content button:hover {
+      background-color: #0056b3;
+    }
+
+    .close-btn {
+      float: right;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #aaa;
+    }
+
+    .close-btn:hover {
+      color: #000;
+    }
+
+    .error-message {
+      color: red;
+      margin-top: 10px;
+      display: none;
+    }
+
+    .admin-link {
+      cursor: pointer;
+    }
+
+    /* Admin Dashboard Styles */
+    .admin-dashboard {
+      display: none;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+      max-width: 1200px;
+      width: 100%;
+      margin: 20px auto;
+    }
+
+    .admin-dashboard.active {
+      display: block;
+    }
+
+    .admin-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #007BFF;
+    }
+
+    .admin-header h2 {
+      color: #333;
+      margin: 0;
+    }
+
+    .admin-content {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .admin-form-card {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+    }
+
+    .admin-form-card h3 {
+      margin-top: 0;
+      color: #007BFF;
+    }
+
+    .admin-form-group {
+      margin-bottom: 15px;
+    }
+
+    .admin-form-group label {
+      display: block;
+      margin-bottom: 5px;
+      color: #555;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    .admin-form-group input,
+    .admin-form-group select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+
+    .admin-students-list {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      max-height: 500px;
+      overflow-y: auto;
+    }
+
+    .admin-students-list h3 {
+      margin-top: 0;
+      color: #007BFF;
+    }
+
+    .student-item-admin {
+      background: white;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 5px;
+      border-left: 4px solid #007BFF;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .student-item-admin .student-info p {
+      margin: 3px 0;
+      font-size: 13px;
+      color: #666;
+    }
+
+    .student-item-admin .student-actions {
+      display: flex;
+      gap: 5px;
+    }
+
+    .student-item-admin .student-actions button {
+      padding: 5px 10px;
+      font-size: 12px;
+      width: auto;
+      margin: 0;
+    }
+
+    .btn-logout {
+      background: #dc3545;
+      color: white;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-logout:hover {
+      background: #c82333;
+    }
+
+    .admin-alert {
+      padding: 12px;
+      margin-bottom: 15px;
+      border-radius: 5px;
+      display: none;
+    }
+
+    .admin-alert.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+
+    .admin-alert.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+
+    .search-admin {
+      margin-bottom: 15px;
+    }
+
+    .search-admin input {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .admin-content {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <h1>Hubaal Academy</h1>
+    <a href="#" class="admin-link" onclick="openLoginModal(); return false;">Admin Panel</a>
+  </header>
+
+  <!-- Login Modal -->
+  <div id="loginModal" class="login-modal">
+    <div class="login-content">
+      <span class="close-btn" onclick="closeLoginModal()">&times;</span>
+      <h2>Admin Login</h2>
+      <input type="text" id="username" placeholder="Username" autocomplete="off">
+      <input type="password" id="password" placeholder="Password" autocomplete="off">
+      <button onclick="login()">Login</button>
+      <div id="errorMessage" class="error-message">Username ama password-ka waa khalad!</div>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- Student Search Card -->
+    <div class="card">
+      <!-- Logo -->
+      <img src="HUBAALACEDEYMY LOGO.jpg" alt="Hubaal Logo" />
+      <h2>Hubaal Academy Student HEMIS ID</h2>
+      <input type="text" id="rollInput" placeholder="Enter Student ID">
+      <button onclick="searchStudent()">Search</button>
+
+      <div class="result" id="resultBox" style="display: none;"></div>
+    </div>
+
+    <!-- Admin Dashboard (shown after login) -->
+    <div id="adminDashboard" class="admin-dashboard">
+      <div class="admin-header">
+        <h2>Admin Dashboard - Soo Gelinta Xogta Ardeyda</h2>
+        <button class="btn-logout" onclick="logout()">Logout</button>
+      </div>
+
+      <div id="adminAlert" class="admin-alert"></div>
+
+      <div class="admin-content">
+        <!-- Add Student Form -->
+        <div class="admin-form-card">
+          <h3>Ardey Cusub Soo Dar</h3>
+          <form id="adminStudentForm">
+            <div class="admin-form-group">
+              <label>Magaca Ardeyda:</label>
+              <input type="text" id="adminName" required>
+            </div>
+            <div class="admin-form-group">
+              <label>HEMIS ID (Roll Number):</label>
+              <input type="text" id="adminRoll" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Faculty/Class:</label>
+              <input type="text" id="adminClass" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Department:</label>
+              <input type="text" id="adminDepartment" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Grade:</label>
+              <select id="adminGrade" required>
+                <option value="">Dooro Grade</option>
+                <option value="A+">A+</option>
+                <option value="A">A</option>
+                <option value="A-">A-</option>
+                <option value="B+">B+</option>
+                <option value="B">B</option>
+                <option value="B-">B-</option>
+                <option value="C+">C+</option>
+                <option value="C">C</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label>GPA:</label>
+              <input type="text" id="adminGpa" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Taariikhda La Bixiyay:</label>
+              <input type="text" id="adminDateIssued" placeholder="e.g., MARCH,25/2025" required>
+            </div>
+            <div class="admin-form-group">
+              <label>Status:</label>
+              <select id="adminStatus" required>
+                <option value="">Dooro Status</option>
+                <option value="graduated">Graduated</option>
+                <option value="Graduated">Graduated</option>
+                <option value="enrolled">Enrolled</option>
+                <option value="pending">Pending</option>
+              </select>
+            </div>
+            <button type="submit" class="btn btn-primary" id="adminSubmitBtn">Ardey Soo Dar</button>
+            <button type="button" class="btn btn-danger" id="adminCancelBtn" style="display: none;"
+              onclick="cancelAdminEdit()">Jooji</button>
+          </form>
+        </div>
+
+        <!-- Students List -->
+        <div class="admin-students-list">
+          <h3>Liiska Ardeyda</h3>
+          <div class="search-admin">
+            <input type="text" id="adminSearchInput" placeholder="Raadi magaca ama ID...">
+          </div>
+          <div id="adminStudentsList">
+            <p>Loading ardeyda...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <h2>F.G: Haddii aad ka weydo xogtaada HEMIS-ka, fadlan si degdeg ah ula xiriir Xafiiska Shahaado-bixinta iyo
+      Imtixaanaadka ee Hubaal Academy.</h2>
+    <p>Email: Hubaalinstitute@gmail.com | Tel: +252 61 9444202</p>
+  </footer>
+
+  <script type="module">
+    // Firebase SDK
+    import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+    import { getFirestore, collection, query, where, getDocs, onSnapshot, addDoc, doc, updateDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+    // Firebase Configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyC4PzqeVl7UDDDpg-2LX8jyO62qjCBSULk",
+      authDomain: "wepaphubaal.firebaseapp.com",
+      projectId: "wepaphubaal",
+      storageBucket: "wepaphubaal.firebasestorage.app",
+      messagingSenderId: "466277409668",
+      appId: "1:466277409668:web:8bf04adba0132dcdd3b3d1",
+      measurementId: "G-X0FJ912VRQ"
+    };
+
+    // Initialize Firebase
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const studentsCollection = collection(db, 'students');
+
+    // Store students in memory for quick search
+    let studentsCache = [];
+
+    // Real-time listener - updates cache whenever database changes
+    onSnapshot(
+      studentsCollection,
+      (snapshot) => {
+        studentsCache = [];
+        snapshot.forEach((doc) => {
+          const studentData = doc.data();
+          studentsCache.push(studentData);
+        });
+        console.log(`✓ Cache updated: ${studentsCache.length} students loaded (real-time)`);
+
+        // Show notification if cache is empty
+        if (studentsCache.length === 0) {
+          console.warn('⚠ No students found in database');
+        }
+      },
+      (error) => {
+        console.error('❌ Error in real-time listener:', error);
+        // Try to reload cache on error
+        setTimeout(() => {
+          console.log('Retrying to load students...');
+        }, 2000);
+      }
+    );
+
+    // Search function
+    window.searchStudent = function () {
+      const input = document.getElementById('rollInput').value.trim().toUpperCase();
+      const resultBox = document.getElementById('resultBox');
+      resultBox.innerHTML = '';
+
+      if (!input) {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = '<p style="color: red;">Fadlan geli ID-ka ardeyda</p>';
+        return;
+      }
+
+      // Debug: Log cache status
+      console.log(`Searching for ID: ${input}`);
+      console.log(`Cache contains ${studentsCache.length} students`);
+
+      // Search in cache (case-insensitive comparison)
+      const found = studentsCache.find(student => {
+        const studentRoll = (student.roll || '').toString().toUpperCase().trim();
+        return studentRoll === input;
+      });
+
+      if (found) {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `
+          <p><strong>STUDENT NAME:</strong> ${found.name || 'N/A'}</p>
+          <p><strong>FACULTY:</strong> ${found.class || 'N/A'}</p>
+          <p><strong>DEPARTMENT:</strong> ${found.DEPARTMENT || 'N/A'}</p>
+          <p><strong>CER.NO:</strong> ${found.roll || 'N/A'}</p>
+          <p><strong>GRADE:</strong> ${found.GRADE || 'N/A'}</p>
+          <p><strong>GPA:</strong> ${found.GPA || 'N/A'}</p>
+          <p><strong>DATE ISSUED:</strong> ${found.DATEISSUED || 'N/A'}</p>
+          <p><strong>STATUS:</strong> ${found.STATUS || 'N/A'}</p>
+        `;
+        console.log('✓ Student found:', found);
+      } else {
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = `<p>Ma heyno xogta ID Gaan fadlan ku laabo: <strong>${input}</strong></p>`;
+        console.log(`✗ Student not found with ID: ${input}`);
+        console.log('Available IDs:', studentsCache.map(s => s.roll));
+      }
+    };
+
+    // Allow Enter key to search
+    document.getElementById('rollInput').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        searchStudent();
+      }
+    });
+
+    // Authentication Functions
+    const ADMIN_USERNAME = 'hubaal0102';
+    const ADMIN_PASSWORD = '3hubaal@'; // Admin password
+
+    // Check if user is already logged in
+    function checkAuth() {
+      const isLoggedIn = localStorage.getItem('adminLoggedIn') === 'true';
+      const storedUsername = localStorage.getItem('adminUsername');
+
+      if (isLoggedIn && storedUsername === ADMIN_USERNAME) {
+        // Show admin dashboard
+        showAdminDashboard();
+        // Update admin link
+        const adminLink = document.querySelector('.admin-link');
+        adminLink.textContent = 'Admin Dashboard ✓';
+        adminLink.onclick = function (e) {
+          e.preventDefault();
+          document.getElementById('adminDashboard').scrollIntoView({ behavior: 'smooth' });
+        };
+      }
+    }
+
+    // Show admin dashboard
+    function showAdminDashboard() {
+      const dashboard = document.getElementById('adminDashboard');
+      dashboard.classList.add('active');
+
+      // Load students after a small delay to ensure DOM is ready
+      setTimeout(() => {
+        loadAdminStudents();
+      }, 100);
+    }
+
+    // Hide admin dashboard
+    function hideAdminDashboard() {
+      document.getElementById('adminDashboard').classList.remove('active');
+    }
+
+    // Open login modal
+    window.openLoginModal = function () {
+      document.getElementById('loginModal').classList.add('active');
+      document.getElementById('username').focus();
+    };
+
+    // Close login modal
+    window.closeLoginModal = function () {
+      document.getElementById('loginModal').classList.remove('active');
+      document.getElementById('username').value = '';
+      document.getElementById('password').value = '';
+      document.getElementById('errorMessage').style.display = 'none';
+    };
+
+    // Login function
+    window.login = function () {
+      const username = document.getElementById('username').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const errorMessage = document.getElementById('errorMessage');
+
+      if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD) {
+        // Successful login
+        localStorage.setItem('adminLoggedIn', 'true');
+        localStorage.setItem('adminUsername', username);
+        closeLoginModal();
+        // Show admin dashboard on main page
+        showAdminDashboard();
+        // Update admin link
+        const adminLink = document.querySelector('.admin-link');
+        adminLink.textContent = 'Admin Dashboard ✓';
+        adminLink.onclick = function (e) {
+          e.preventDefault();
+          document.getElementById('adminDashboard').scrollIntoView({ behavior: 'smooth' });
+        };
+        // Scroll to dashboard
+        setTimeout(() => {
+          document.getElementById('adminDashboard').scrollIntoView({ behavior: 'smooth' });
+        }, 100);
+      } else {
+        // Show error
+        errorMessage.style.display = 'block';
+        errorMessage.textContent = 'Username ama password-ka waa khalad!';
+      }
+    };
+
+    // Allow Enter key in login form
+    document.getElementById('password').addEventListener('keypress', function (e) {
+      if (e.key === 'Enter') {
+        login();
+      }
+    });
+
+    // Close modal when clicking outside
+    window.onclick = function (event) {
+      const modal = document.getElementById('loginModal');
+      if (event.target === modal) {
+        closeLoginModal();
+      }
+    };
+
+    // Check authentication on page load
+    checkAuth();
+
+    // Admin Dashboard Functions
+    let editingStudentId = null;
+
+    // Show admin alert
+    function showAdminAlert(message, type = 'success') {
+      const alertBox = document.getElementById('adminAlert');
+      alertBox.textContent = message;
+      alertBox.className = `admin-alert ${type}`;
+      alertBox.style.display = 'block';
+      setTimeout(() => {
+        alertBox.style.display = 'none';
+      }, 3000);
+    }
+
+    // Add or Update Student (Admin Form)
+    document.getElementById('adminStudentForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Get form values
+      const name = document.getElementById('adminName').value.trim();
+      const roll = document.getElementById('adminRoll').value.trim().toUpperCase();
+      const classValue = document.getElementById('adminClass').value.trim();
+      const department = document.getElementById('adminDepartment').value.trim();
+      const grade = document.getElementById('adminGrade').value;
+      const gpa = document.getElementById('adminGpa').value.trim();
+      const dateIssued = document.getElementById('adminDateIssued').value.trim();
+      const status = document.getElementById('adminStatus').value;
+
+      // Validate all fields
+      if (!name || !roll || !classValue || !department || !grade || !gpa || !dateIssued || !status) {
+        showAdminAlert('Fadlan buuxi dhammaan meelaha!', 'error');
+        return;
+      }
+
+      // Check if roll number already exists (only when adding new student)
+      if (!editingStudentId) {
+        const existingStudents = await getDocs(studentsCollection);
+        const duplicate = existingStudents.docs.find(doc => doc.data().roll === roll);
+        if (duplicate) {
+          showAdminAlert(`ID-kaan ${roll} horey ayaa loo isticmaaliyay!`, 'error');
+          return;
+        }
+      }
+
+      const studentData = {
+        name: name,
+        roll: roll,
+        class: classValue,
+        DEPARTMENT: department,
+        GRADE: grade,
+        GPA: gpa,
+        DATEISSUED: dateIssued,
+        STATUS: status,
+        university: "hubaal academy"
+      };
+
+      // Disable submit button to prevent double submission
+      const submitBtn = document.getElementById('adminSubmitBtn');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Waa la soo gelayaa...';
+
+      try {
+        if (editingStudentId) {
+          // Update existing student
+          const studentRef = doc(db, 'students', editingStudentId);
+          await updateDoc(studentRef, studentData);
+          showAdminAlert('Ardeyda waa la cusbooneysiiyay!', 'success');
+          cancelAdminEdit();
+        } else {
+          // Add new student
+          const docRef = await addDoc(studentsCollection, studentData);
+          console.log('✓ Student added successfully with ID:', docRef.id);
+          console.log('Student data:', studentData);
+          showAdminAlert('Ardeyda waa la soo daray! Waa la heli karaa raadinta.', 'success');
+        }
+
+        // Reset form
+        document.getElementById('adminStudentForm').reset();
+
+        // Re-enable button
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+
+        // Verify cache update after a short delay
+        setTimeout(() => {
+          console.log(`Cache now contains ${studentsCache.length} students`);
+          if (studentsCache.length > 0) {
+            const lastStudent = studentsCache[studentsCache.length - 1];
+            console.log('Latest student in cache:', lastStudent);
+          }
+        }, 1000);
+
+        // Note: loadAdminStudents() is not needed here because onSnapshot will auto-update
+        // The real-time listener will automatically update both the admin list and search cache
+      } catch (error) {
+        console.error('Error:', error);
+        let errorMsg = 'Qalad ayaa dhacay!';
+
+        if (error.code === 'permission-denied') {
+          errorMsg = 'Ma aad u awoodin inaad xogta soo geliso. Hubi Firebase security rules.';
+        } else if (error.code === 'unavailable') {
+          errorMsg = 'Internet-ka ma jiro ama Firebase-ka ma shaqaynayo.';
+        } else {
+          errorMsg = 'Qalad: ' + (error.message || 'Wax qalad ah ayaa dhacay');
+        }
+
+        showAdminAlert(errorMsg, 'error');
+
+        // Re-enable button on error
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    });
+
+    // Load and display students for admin
+    function loadAdminStudents() {
+      const studentsList = document.getElementById('adminStudentsList');
+
+      // Show loading state
+      if (studentsList) {
+        studentsList.innerHTML = '<p>Waa la soo dejiyayaa...</p>';
+      }
+
+      // Real-time listener with error handling
+      onSnapshot(
+        studentsCollection,
+        (snapshot) => {
+          if (!studentsList) return;
+
+          studentsList.innerHTML = '';
+
+          if (snapshot.empty) {
+            studentsList.innerHTML = '<p>Ma jiro ardey. Soo dar ardey ugu horreeya!</p>';
+            return;
+          }
+
+          snapshot.docs.forEach((doc) => {
+            const student = { id: doc.id, ...doc.data() };
+            const studentItem = document.createElement('div');
+            studentItem.className = 'student-item-admin';
+            studentItem.innerHTML = `
+              <div class="student-info">
+                <p><strong>${student.name || 'Magac la\'aan'}</strong></p>
+                <p>ID: ${student.roll || 'N/A'} | ${student.DEPARTMENT || 'N/A'}</p>
+                <p>Grade: ${student.GRADE || 'N/A'} | GPA: ${student.GPA || 'N/A'}</p>
+              </div>
+              <div class="student-actions">
+                <button class="btn btn-primary" onclick="editAdminStudent('${student.id}')">Edit</button>
+                <button class="btn btn-danger" onclick="deleteAdminStudent('${student.id}')">Delete</button>
+              </div>
+            `;
+            studentsList.appendChild(studentItem);
+          });
+
+          console.log(`✓ Loaded ${snapshot.docs.length} students successfully`);
+        },
+        (error) => {
+          console.error('Error loading students:', error);
+          if (studentsList) {
+            studentsList.innerHTML = '<p style="color: red;">Qalad ayaa dhacay marka la soo dejiyayay ardeyda. Hubi Firebase connection.</p>';
+          }
+        }
+      );
+    }
+
+    // Edit Student (Admin)
+    window.editAdminStudent = async function (studentId) {
+      try {
+        const allDocs = await getDocs(studentsCollection);
+        const student = allDocs.docs.find(d => d.id === studentId);
+
+        if (student) {
+          const data = student.data();
+          document.getElementById('adminName').value = data.name;
+          document.getElementById('adminRoll').value = data.roll;
+          document.getElementById('adminClass').value = data.class;
+          document.getElementById('adminDepartment').value = data.DEPARTMENT;
+          document.getElementById('adminGrade').value = data.GRADE;
+          document.getElementById('adminGpa').value = data.GPA;
+          document.getElementById('adminDateIssued').value = data.DATEISSUED;
+          document.getElementById('adminStatus').value = data.STATUS;
+
+          editingStudentId = studentId;
+          document.getElementById('adminSubmitBtn').textContent = 'Cusbooneysii Ardeyda';
+          document.getElementById('adminCancelBtn').style.display = 'block';
+
+          // Scroll to form
+          document.getElementById('adminDashboard').scrollIntoView({ behavior: 'smooth' });
+        }
+      } catch (error) {
+        console.error('Error loading student:', error);
+        showAdminAlert('Qalad marka la soo dejiyo xogta ardeyda', 'error');
+      }
+    };
+
+    // Delete Student (Admin)
+    window.deleteAdminStudent = async function (studentId) {
+      if (!confirm('Ma hubtaa inaad tirtirto ardeydan?')) {
+        return;
+      }
+
+      try {
+        const studentRef = doc(db, 'students', studentId);
+        await deleteDoc(studentRef);
+        showAdminAlert('Ardeyda waa la tirtiray!', 'success');
+        loadAdminStudents();
+      } catch (error) {
+        console.error('Error deleting student:', error);
+        showAdminAlert('Qalad marka la tirtirayo ardeyda', 'error');
+      }
+    };
+
+    // Cancel Edit (Admin)
+    window.cancelAdminEdit = function () {
+      editingStudentId = null;
+      document.getElementById('adminStudentForm').reset();
+      document.getElementById('adminSubmitBtn').textContent = 'Ardey Soo Dar';
+      document.getElementById('adminCancelBtn').style.display = 'none';
+    };
+
+    // Search functionality (Admin)
+    document.getElementById('adminSearchInput').addEventListener('input', (e) => {
+      const searchTerm = e.target.value.toLowerCase();
+      const items = document.querySelectorAll('.student-item-admin');
+
+      items.forEach(item => {
+        const text = item.textContent.toLowerCase();
+        item.style.display = text.includes(searchTerm) ? 'flex' : 'none';
+      });
+    });
+
+    // Logout function
+    window.logout = function () {
+      if (confirm('Ma hubtaa inaad ka baxdo Admin Dashboard-ka?')) {
+        localStorage.removeItem('adminLoggedIn');
+        localStorage.removeItem('adminUsername');
+        hideAdminDashboard();
+        const adminLink = document.querySelector('.admin-link');
+        adminLink.textContent = 'Admin Panel';
+        adminLink.onclick = function (e) {
+          e.preventDefault();
+          openLoginModal();
+        };
+        window.location.reload();
+      }
+    };
+  </script>
+
+</body>
+
+</html>
+
+
+</html>
